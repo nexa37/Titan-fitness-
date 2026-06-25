@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Titan Fitness | Strength Gym — Miami</title>
+<style>
+  :root{
+    --black:#0A0A0A;
+    --charcoal:#1A1A1A;
+    --line:#2B2B2B;
+    --white:#FAFAFA;
+    --grey:#9A9A9A;
+    --red:#6E7B86;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:'Arial Narrow',Arial,sans-serif;
+    background:var(--black);color:var(--white);line-height:1.6;
+  }
+  h1,h2,h3{
+    font-family:'Impact','Arial Black',Arial,sans-serif;
+    text-transform:uppercase;letter-spacing:1px;font-weight:400;
+  }
+  a{color:inherit;text-decoration:none;}
+  .wrap{max-width:1160px;margin:0 auto;padding:0 24px;}
+
+  header{
+    position:sticky;top:0;z-index:50;background:rgba(10,10,10,.92);
+    backdrop-filter:blur(8px);border-bottom:1px solid var(--line);
+  }
+  .nav{display:flex;align-items:center;justify-content:space-between;padding:18px 24px;max-width:1160px;margin:0 auto;}
+  .logo{font-family:'Impact','Arial Black',sans-serif;font-size:1.5rem;letter-spacing:1px;display:flex;align-items:center;gap:10px;}
+  .logo span.bar{width:10px;height:24px;background:var(--red);display:inline-block;}
+  nav ul{display:flex;gap:30px;list-style:none;}
+  nav ul a{font-size:.85rem;letter-spacing:1.5px;text-transform:uppercase;color:var(--grey);transition:color .2s;}
+  nav ul a:hover{color:var(--white);}
+  .nav-cta{
+    border:1px solid var(--white);padding:10px 22px;font-size:.8rem;letter-spacing:1.5px;
+    text-transform:uppercase;transition:background .2s,color .2s;
+  }
+  .nav-cta:hover{background:var(--white);color:var(--black);}
+
+  /* Hero */
+  .hero{
+    padding:110px 24px 90px;position:relative;overflow:hidden;
+    background:
+      linear-gradient(180deg, rgba(10,10,10,.4), rgba(10,10,10,.95)),
+      repeating-linear-gradient(135deg, #141414 0 2px, #0A0A0A 2px 40px);
+  }
+  .hero-inner{max-width:1160px;margin:0 auto;position:relative;z-index:2;}
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:10px;
+    text-transform:uppercase;font-size:.78rem;letter-spacing:3px;color:var(--red);margin-bottom:22px;font-weight:700;
+  }
+  .eyebrow::before{content:"";width:24px;height:2px;background:var(--red);display:inline-block;}
+  .hero h1{
+    font-size:5rem;line-height:.98;max-width:760px;color:var(--white);
+  }
+  .hero h1 em{font-style:normal;color:var(--red);}
+  .hero p.lead{margin-top:24px;font-size:1.1rem;color:var(--grey);max-width:520px;}
+  .hero-actions{margin-top:38px;display:flex;gap:18px;flex-wrap:wrap;}
+  .btn{
+    display:inline-block;padding:16px 34px;font-size:.85rem;letter-spacing:2px;text-transform:uppercase;
+    font-weight:700;transition:transform .15s,background .2s,color .2s;
+  }
+  .btn-primary{background:var(--red);color:var(--white);}
+  .btn-primary:hover{transform:translateY(-2px);background:#576269;}
+  .btn-outline{border:1px solid var(--white);color:var(--white);}
+  .btn-outline:hover{background:var(--white);color:var(--black);}
+
+  .stat-row{
+    margin-top:70px;display:grid;grid-template-columns:repeat(4,1fr);
+    border-top:1px solid var(--line);padding-top:30px;gap:20px;
+  }
+  .stat-row div strong{display:block;font-family:'Impact','Arial Black',sans-serif;font-size:2.2rem;color:var(--white);}
+  .stat-row div span{font-size:.75rem;letter-spacing:1.5px;text-transform:uppercase;color:var(--grey);}
+
+  section{padding:100px 24px;}
+  .section-head{max-width:640px;margin:0 auto 56px;}
+  .section-head .eyebrow{margin-bottom:16px;}
+  .section-head h2{font-size:2.6rem;color:var(--white);}
+  .section-head p{color:var(--grey);margin-top:16px;font-size:1rem;max-width:520px;}
+  .center{text-align:center;margin-left:auto;margin-right:auto;}
+  .center p{margin-left:auto;margin-right:auto;}
+
+  /* Membership */
+  .plans{background:var(--charcoal);border-top:1px solid var(--line);border-bottom:1px solid var(--line);}
+  .plan-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;max-width:1160px;margin:0 auto;}
+  .plan-card{
+    background:var(--black);border:1px solid var(--line);padding:40px 32px;position:relative;transition:border-color .2s,transform .2s;
+  }
+  .plan-card:hover{transform:translateY(-6px);border-color:var(--red);}
+  .plan-card.featured{border-color:var(--red);}
+  .plan-tag{
+    position:absolute;top:0;right:0;background:var(--red);color:var(--white);
+    font-size:.7rem;letter-spacing:1.5px;text-transform:uppercase;padding:6px 14px;font-weight:700;
+  }
+  .plan-card h3{font-size:1.3rem;color:var(--white);margin-bottom:6px;}
+  .plan-card .price{font-family:'Impact','Arial Black',sans-serif;font-size:2.6rem;color:var(--white);margin:18px 0 4px;}
+  .plan-card .price span{font-size:.95rem;color:var(--grey);text-transform:none;letter-spacing:0;font-family:Arial,sans-serif;}
+  .plan-card ul{list-style:none;margin:24px 0 30px;padding:0;}
+  .plan-card li{
+    font-size:.9rem;color:var(--grey);padding:10px 0;border-top:1px solid var(--line);
+  }
+  .plan-card li::before{content:"✓ ";color:var(--red);font-weight:700;}
+  .plan-btn{
+    display:block;text-align:center;border:1px solid var(--white);padding:13px;
+    font-size:.8rem;letter-spacing:1.5px;text-transform:uppercase;transition:background .2s,color .2s;
+  }
+  .plan-btn:hover{background:var(--white);color:var(--black);}
+  .plan-card.featured .plan-btn{background:var(--red);border-color:var(--red);}
+  .plan-card.featured .plan-btn:hover{background:#576269;}
+
+  /* Trainers */
+  .trainer-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;max-width:1160px;margin:0 auto;}
+  .trainer-card{background:var(--charcoal);border:1px solid var(--line);overflow:hidden;}
+  .trainer-photo{
+    height:220px;background:linear-gradient(160deg,#2B2B2B,#0A0A0A);
+    display:flex;align-items:center;justify-content:center;
+    font-family:'Impact','Arial Black',sans-serif;font-size:3.5rem;color:#3A3A3A;
+  }
+  .trainer-body{padding:24px;}
+  .trainer-body h3{font-size:1.15rem;color:var(--white);}
+  .trainer-role{color:var(--red);font-size:.78rem;letter-spacing:1.5px;text-transform:uppercase;margin:6px 0 12px;font-weight:700;}
+  .trainer-body p{font-size:.88rem;color:var(--grey);}
+  .trainer-tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px;}
+  .trainer-tags span{
+    font-size:.72rem;border:1px solid var(--line);padding:4px 10px;color:var(--grey);text-transform:uppercase;letter-spacing:.5px;
+  }
+
+  /* About / Operations */
+  .info-block{max-width:1160px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:60px;}
+  .info-item h3{
+    font-size:1.6rem;color:var(--white);margin-bottom:18px;display:inline-block;
+    border-bottom:3px solid var(--red);padding-bottom:8px;pointer-events:none;cursor:default;
+  }
+  .info-item p{color:var(--grey);font-size:.98rem;}
+  .info-item ul{margin-top:16px;color:var(--grey);padding-left:18px;font-size:.92rem;}
+  .info-item li{margin-bottom:8px;}
+
+  /* Testimonials */
+  .testimonials{background:var(--charcoal);border-top:1px solid var(--line);border-bottom:1px solid var(--line);}
+  .t-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;max-width:1160px;margin:0 auto;}
+  .t-card{background:var(--black);border:1px solid var(--line);padding:30px;}
+  .t-card .stars{color:var(--red);margin-bottom:16px;letter-spacing:2px;}
+  .t-card p.quote{font-size:.95rem;color:#D6D6D6;margin-bottom:20px;}
+  .t-author strong{display:block;font-size:.9rem;color:var(--white);}
+  .t-author span{font-size:.78rem;color:var(--grey);}
+
+  /* Contact */
+  .contact-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:50px;max-width:1160px;margin:0 auto;align-items:start;}
+  .contact-cards{display:flex;flex-direction:column;gap:16px;}
+  .contact-card{
+    display:flex;align-items:center;gap:18px;background:var(--charcoal);
+    border:1px solid var(--line);padding:20px 22px;transition:border-color .2s,transform .2s;
+  }
+  .contact-card:hover{border-color:var(--red);transform:translateX(4px);}
+  .contact-card .icon{
+    width:46px;height:46px;background:var(--red);color:var(--white);
+    display:flex;align-items:center;justify-content:center;font-size:1.2rem;flex:none;
+  }
+  .contact-card strong{display:block;font-size:.92rem;color:var(--white);text-transform:uppercase;letter-spacing:.5px;}
+  .contact-card span{font-size:.85rem;color:var(--grey);}
+  .contact-card.static{cursor:default;}
+  .contact-card.static:hover{transform:none;border-color:var(--line);}
+
+  .hours-box{background:var(--charcoal);border:1px solid var(--line);padding:28px;}
+  .hours-box h3{font-size:1.1rem;margin-bottom:18px;color:var(--white);}
+  .hours-row{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--line);font-size:.88rem;color:#D6D6D6;}
+  .hours-row:last-child{border-bottom:none;}
+
+  .stats-band{background:var(--charcoal);border-top:1px solid var(--line);}
+
+  footer{background:var(--black);color:var(--grey);text-align:center;padding:32px 24px;font-size:.82rem;border-top:1px solid var(--line);}
+  footer a{color:var(--red);}
+
+  @media(max-width:980px){
+    .hero h1{font-size:3rem;}
+    .stat-row{grid-template-columns:repeat(2,1fr);}
+    .plan-grid,.trainer-grid,.t-grid{grid-template-columns:1fr;}
+    .info-block{grid-template-columns:1fr;gap:36px;}
+    .contact-grid{grid-template-columns:1fr;}
+    nav ul{display:none;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav">
+    <div class="logo"><span class="bar"></span> TITAN FITNESS</div>
+    <nav><ul>
+      <li><a href="#plans">Membership</a></li>
+      <li><a href="#trainers">Trainers</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul></nav>
+    <a class="nav-cta" href="#contact">Join Now</a>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-inner">
+    <h1>Train like a <em>titan.</em></h1>
+    <p class="lead">No gimmicks, no shortcuts. Titan Fitness is built for people who show up to work — real equipment, real coaches, and a floor that pushes you further every session.</p>
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="#plans">See Membership Plans</a>
+      <a class="btn btn-outline" href="#trainers">Meet the Coaches</a>
+    </div>
+  </div>
+</section>
+
+<section id="plans" class="plans">
+  <div class="section-head center">
+    <span class="eyebrow">Membership</span>
+    <h2>Pick your tier</h2>
+    <p>Every plan unlocks full gym-floor access. Upgrade for coaching, recovery, and priority class booking.</p>
+  </div>
+  <div class="plan-grid">
+    <div class="plan-card">
+      <h3>Basic</h3>
+      <div class="price">$39<span>/month</span></div>
+      <ul>
+        <li>Full gym floor access</li>
+        <li>Locker room & showers</li>
+        <li>Free fitness assessment</li>
+        <li>Mobile app tracking</li>
+      </ul>
+      <a class="plan-btn" href="#contact">Choose Basic</a>
+    </div>
+    <div class="plan-card featured">
+      <span class="plan-tag">Most Popular</span>
+      <h3>Performance</h3>
+      <div class="price">$79<span>/month</span></div>
+      <ul>
+        <li>Everything in Basic</li>
+        <li>2 personal training sessions/mo</li>
+        <li>Group class access (unlimited)</li>
+        <li>Nutrition check-in monthly</li>
+      </ul>
+      <a class="plan-btn" href="#contact">Choose Performance</a>
+    </div>
+    <div class="plan-card">
+      <h3>Titan Elite</h3>
+      <div class="price">$149<span>/month</span></div>
+      <ul>
+        <li>Everything in Performance</li>
+        <li>Weekly 1-on-1 coaching</li>
+        <li>Recovery suite (sauna, ice bath)</li>
+        <li>Priority booking & guest passes</li>
+      </ul>
+      <a class="plan-btn" href="#contact">Choose Elite</a>
+    </div>
+  </div>
+</section>
+
+<section id="trainers">
+  <div class="section-head center">
+    <span class="eyebrow">Our Coaches</span>
+    <h2>Trainers who know the work</h2>
+    <p>Certified, experienced, and obsessed with helping members hit real numbers.</p>
+  </div>
+  <div class="trainer-grid">
+    <div class="trainer-card">
+      <div class="trainer-photo">MK</div>
+      <div class="trainer-body">
+        <h3>Marcus King</h3>
+        <div class="trainer-role">Strength & Conditioning</div>
+        <p>10 years coaching powerlifting and athletic performance. Specializes in strength cycles and injury-proofing.</p>
+        <div class="trainer-tags"><span>Powerlifting</span><span>CSCS</span></div>
+      </div>
+    </div>
+    <div class="trainer-card">
+      <div class="trainer-photo">SR</div>
+      <div class="trainer-body">
+        <h3>Sofia Reyes</h3>
+        <div class="trainer-role">HIIT & Fat Loss</div>
+        <p>Former competitive sprinter turned coach. Builds high-intensity programs that fit busy schedules.</p>
+        <div class="trainer-tags"><span>HIIT</span><span>NASM-CPT</span></div>
+      </div>
+    </div>
+    <div class="trainer-card">
+      <div class="trainer-photo">DT</div>
+      <div class="trainer-body">
+        <h3>Derrick Thomas</h3>
+        <div class="trainer-role">Mobility & Recovery</div>
+        <p>Focused on long-term joint health, mobility work, and recovery protocols for lifters of all levels.</p>
+        <div class="trainer-tags"><span>Mobility</span><span>CES</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="about" class="testimonials-spacer">
+  <div class="section-head center">
+    <span class="eyebrow">The Gym</span>
+    <h2>About Titan & how we run the floor</h2>
+  </div>
+  <div class="info-block">
+    <div class="info-item">
+      <h3>About Us</h3>
+      <p>Titan Fitness opened in Miami with one goal: build a gym that takes training seriously without the attitude. We invested in real equipment — power racks, Olympic platforms, sleds, and a full conditioning area — and staffed it with coaches who actually coach. Whether you're training for a competition or your first 5K, the floor is built to meet you there.</p>
+    </div>
+    <div class="info-item">
+      <h3>Our Operations</h3>
+      <p>The gym runs on a simple rhythm: open early, close late, and keep the floor staffed with a coach at all times.</p>
+      <ul>
+        <li>Open daily 5:00 AM – 11:00 PM</li>
+        <li>Staffed coach on the floor at all hours</li>
+        <li>Group classes run on the hour, 6 AM–8 PM</li>
+        <li>Equipment maintained and deep-cleaned weekly</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="testimonials">
+  <div class="section-head center">
+    <span class="eyebrow">Member Results</span>
+    <h2>What our members say</h2>
+  </div>
+  <div class="t-grid">
+    <div class="t-card">
+      <div class="stars">★★★★★</div>
+      <p class="quote">Dropped 30 pounds in five months working with Sofia. The coaching here actually holds you accountable.</p>
+      <div class="t-author"><strong>Ricardo P.</strong><span>Member since 2024</span></div>
+    </div>
+    <div class="t-card">
+      <div class="stars">★★★★★</div>
+      <p class="quote">Best equipment I've used in Miami. Never have to wait for a rack, and the staff actually know what they're doing.</p>
+      <div class="t-author"><strong>Tasha W.</strong><span>Elite Member</span></div>
+    </div>
+    <div class="t-card">
+      <div class="stars">★★★★★</div>
+      <p class="quote">Marcus rebuilt my squat from scratch after an injury. I'm lifting heavier now than before I got hurt.</p>
+      <div class="t-author"><strong>Owen B.</strong><span>Performance Member</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="section-head center">
+    <span class="eyebrow">Get Started</span>
+    <h2>Join Titan Fitness</h2>
+    <p>Reach out directly — book a free trial day or ask about membership.</p>
+  </div>
+  <div class="contact-grid">
+    <div class="contact-cards">
+      <a class="contact-card" href="mailto:miralbrad@gmail.com">
+        <div class="icon">✉</div>
+        <div><strong>Email Us</strong><span>miralbrad@gmail.com</span></div>
+      </a>
+      <a class="contact-card" href="https://t.me/+16452507786" target="_blank" rel="noopener">
+        <div class="icon">✈</div>
+        <div><strong>Message on Telegram</strong><span>+1 (645) 250-7786</span></div>
+      </a>
+      <div class="contact-card static">
+        <div class="icon">⚲</div>
+        <div><strong>Location</strong><span>Miami, USA</span></div>
+      </div>
+    </div>
+    <div class="hours-box">
+      <h3>Gym Hours</h3>
+      <div class="hours-row"><span>Monday – Friday</span><span>5:00 AM – 11:00 PM</span></div>
+      <div class="hours-row"><span>Saturday</span><span>6:00 AM – 9:00 PM</span></div>
+      <div class="hours-row"><span>Sunday</span><span>7:00 AM – 7:00 PM</span></div>
+      <div class="hours-row"><span>Free Trial Day</span><span>By appointment</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="stats-band">
+  <div class="wrap" style="display:flex;justify-content:center;gap:60px;flex-wrap:wrap;text-align:center;">
+    <div><strong style="display:block;font-family:'Impact','Arial Black',sans-serif;font-size:2.2rem;color:var(--white);">5AM–11PM</strong><span style="font-size:.78rem;letter-spacing:1.5px;text-transform:uppercase;color:var(--grey);">Daily Access</span></div>
+    <div><strong style="display:block;font-family:'Impact','Arial Black',sans-serif;font-size:2.2rem;color:var(--white);">12+</strong><span style="font-size:.78rem;letter-spacing:1.5px;text-transform:uppercase;color:var(--grey);">Certified Coaches</span></div>
+    <div><strong style="display:block;font-family:'Impact','Arial Black',sans-serif;font-size:2.2rem;color:var(--white);">3</strong><span style="font-size:.78rem;letter-spacing:1.5px;text-transform:uppercase;color:var(--grey);">Membership Tiers</span></div>
+    <div><strong style="display:block;font-family:'Impact','Arial Black',sans-serif;font-size:2.2rem;color:var(--white);">4.8★</strong><span style="font-size:.78rem;letter-spacing:1.5px;text-transform:uppercase;color:var(--grey);">Member Rating</span></div>
+  </div>
+</section>
+
+<footer>
+  <p>© 2026 Titan Fitness, Miami USA. All rights reserved. ·
+  <a href="mailto:miralbrad@gmail.com">miralbrad@gmail.com</a> ·
+  <a href="https://t.me/+16452507786" target="_blank" rel="noopener">Telegram</a></p>
+</footer>
+
+</body>
+</html>
